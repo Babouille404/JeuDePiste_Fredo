@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paris Fantôme — Jeux de Piste IRL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-brand">
+        <h1 class="logo">Paris Fantôme</h1>
+      </div>
+      <div class="nav-menu" id="navMenu">
+        <a href="#" class="nav-link" data-view="home">Accueil</a>
+        <a href="#" class="nav-link" data-view="games">Jeux</a>
+        <a href="#" class="nav-link auth-required" data-view="my-games" style="display:none;">Mes Jeux</a>
+        <a href="#" class="nav-link auth-required" data-view="create" style="display:none;">Créer</a>
+        <a href="#" class="nav-link auth-required" data-view="history" style="display:none;">Historique</a>
+        <a href="#" class="nav-link guest-only" data-view="login">Connexion</a>
+        <a href="#" class="nav-link auth-required" id="logoutBtn" style="display:none;">Déconnexion</a>
+      </div>
+      <button class="burger" id="burger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- View: Home -->
+    <div id="view-home" class="view active">
+      <section class="hero">
+        <div class="container">
+          <h1 class="hero-title">Découvrez Paris Autrement</h1>
+          <p class="hero-subtitle">Des jeux de piste immersifs pour explorer les secrets de la capitale</p>
+          <button class="btn btn-primary" data-view="games">Explorer les jeux</button>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <div class="feature-grid">
+            <div class="feature-card">
+              <div class="feature-icon">📍</div>
+              <h3>Géolocalisation</h3>
+              <p>Explorez Paris en temps réel avec votre GPS</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🎭</div>
+              <h3>Histoires Captivantes</h3>
+              <p>Plongez dans l'histoire et les légendes parisiennes</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🏆</div>
+              <h3>Défis & Énigmes</h3>
+              <p>Résolvez des énigmes à chaque étape de votre parcours</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- View: Games List -->
+    <div id="view-games" class="view">
+      <div class="container">
+        <h2 class="page-title">Jeux Disponibles</h2>
+        <div id="gamesList" class="games-grid"></div>
+      </div>
+    </div>
+
+    <!-- View: Game Detail & Play -->
+    <div id="view-play" class="view">
+      <div class="container">
+        <button class="btn btn-secondary" id="backToGames">← Retour</button>
+        <div id="gameDetail"></div>
+        <div id="stepContainer"></div>
+      </div>
+    </div>
+
+    <!-- View: My Games -->
+    <div id="view-my-games" class="view auth-required">
+      <div class="container">
+        <h2 class="page-title">Mes Jeux</h2>
+        <button class="btn btn-primary" data-view="create">Créer un nouveau jeu</button>
+        <div id="myGamesList" class="games-grid"></div>
+      </div>
+    </div>
+
+    <!-- View: Create/Edit Game -->
+    <div id="view-create" class="view auth-required">
+      <div class="container">
+        <h2 class="page-title">Créer un Jeu</h2>
+        <form id="gameForm" class="form">
+          <input type="hidden" id="gameId">
+
+          <div class="form-group">
+            <label for="gameTitle">Titre du jeu</label>
+            <input type="text" id="gameTitle" required>
+          </div>
+
+          <div class="form-group">
+            <label for="gameDescription">Description</label>
+            <textarea id="gameDescription" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="gameImage">URL de l'image</label>
+            <input type="url" id="gameImage" placeholder="https://...">
+          </div>
+
+          <button type="submit" class="btn btn-primary">Sauvegarder le jeu</button>
+        </form>
+
+        <div id="stepsSection" style="display:none;">
+          <h3 class="section-title">Étapes du jeu</h3>
+          <button class="btn btn-secondary" id="addStepBtn">Ajouter une étape</button>
+          <div id="stepsList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- View: History -->
+    <div id="view-history" class="view auth-required">
+      <div class="container">
+        <h2 class="page-title">Mon Historique</h2>
+        <div id="historyList" class="games-grid"></div>
+      </div>
+    </div>
+
+    <!-- View: Login -->
+    <div id="view-login" class="view guest-only">
+      <div class="container">
+        <div class="auth-container">
+          <h2 class="page-title">Connexion</h2>
+          <form id="loginForm" class="form">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" required>
+            </div>
+
+            <div class="form-group">
+              <label for="loginPassword">Mot de passe</label>
+              <input type="password" id="loginPassword" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+          </form>
+
+          <p class="auth-switch">
+            Pas encore de compte ? <a href="#" id="showRegister">S'inscrire</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- View: Register -->
+    <div id="view-register" class="view guest-only">
+      <div class="container">
+        <div class="auth-container">
+          <h2 class="page-title">Inscription</h2>
+          <form id="registerForm" class="form">
+            <div class="form-group">
+              <label for="registerUsername">Nom d'utilisateur</label>
+              <input type="text" id="registerUsername" required>
+            </div>
+
+            <div class="form-group">
+              <label for="registerEmail">Email</label>
+              <input type="email" id="registerEmail" required>
+            </div>
+
+            <div class="form-group">
+              <label for="registerPassword">Mot de passe</label>
+              <input type="password" id="registerPassword" required minlength="6">
+            </div>
+
+            <button type="submit" class="btn btn-primary">S'inscrire</button>
+          </form>
+
+          <p class="auth-switch">
+            Déjà un compte ? <a href="#" id="showLogin">Se connecter</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Modal: Step Form -->
+  <div id="stepModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close">&times;</span>
+      <h3 class="modal-title">Ajouter une étape</h3>
+      <form id="stepForm" class="form">
+        <input type="hidden" id="stepId">
+        <input type="hidden" id="stepGameId">
+
+        <div class="form-group">
+          <label for="stepTitle">Titre de l'étape</label>
+          <input type="text" id="stepTitle" required>
+        </div>
+
+        <div class="form-group">
+          <label for="stepLore">Lore / Histoire</label>
+          <textarea id="stepLore" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="stepAnecdote">Anecdote</label>
+          <textarea id="stepAnecdote" rows="3"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="stepQuestion">Question</label>
+          <input type="text" id="stepQuestion" required>
+        </div>
+
+        <div class="form-group">
+          <label for="stepAnswerType">Type de réponse</label>
+          <select id="stepAnswerType">
+            <option value="text">Texte libre</option>
+            <option value="qcm">QCM</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="textAnswerGroup">
+          <label for="stepAnswer">Réponse</label>
+          <input type="text" id="stepAnswer" required>
+        </div>
+
+        <div id="qcmAnswerGroup" style="display:none;">
+          <div class="form-group">
+            <label for="stepOption1">Option 1 (bonne réponse)</label>
+            <input type="text" id="stepOption1">
+          </div>
+          <div class="form-group">
+            <label for="stepOption2">Option 2</label>
+            <input type="text" id="stepOption2">
+          </div>
+          <div class="form-group">
+            <label for="stepOption3">Option 3</label>
+            <input type="text" id="stepOption3">
+          </div>
+          <div class="form-group">
+            <label for="stepOption4">Option 4</label>
+            <input type="text" id="stepOption4">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="stepLatitude">Latitude</label>
+            <input type="number" id="stepLatitude" step="0.000001" required>
+          </div>
+          <div class="form-group">
+            <label for="stepLongitude">Longitude</label>
+            <input type="number" id="stepLongitude" step="0.000001" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="stepRadius">Rayon de validation (mètres)</label>
+          <input type="number" id="stepRadius" value="50" min="10">
+        </div>
+
+        <div class="form-group">
+          <label for="stepHint">Indice (optionnel)</label>
+          <input type="text" id="stepHint">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sauvegarder l'étape</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmation -->
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h3 class="modal-title" id="confirmTitle">Confirmer</h3>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="confirmCancel">Annuler</button>
+        <button class="btn btn-primary" id="confirmOk">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
