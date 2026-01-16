@@ -6,11 +6,10 @@ const mysql = require('mysql2/promise');
 const path = require('path');
 
 const app = express();
-const port = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});
+// Trust proxy pour AlwaysData (nécessaire pour les cookies secure)
+app.set('trust proxy', 1);
 
 // Configuration de la base de données MySQL
 const dbConfig = {
@@ -556,7 +555,7 @@ app.get('/api/history', requireAuth, async (req, res) => {
 // Démarrage du serveur
 async function startServer() {
   await initPool();
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Paris Fantome - Serveur demarre sur le port ${PORT}`);
     console.log(`http://localhost:${PORT}`);
   });
