@@ -6,7 +6,7 @@ const mysql = require('mysql2/promise');
 const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 8100;
+const PORT = process.env.PORT;
 
 // Configuration de la base de données MySQL
 const dbConfig = {
@@ -63,9 +63,10 @@ app.use(session({
   resave: false,
   saveUninitialized: false,
   cookie: {
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: 24 * 60 * 60 * 1000 // 24h
-  }
+  secure: true,
+  sameSite: 'lax',
+  maxAge: 24 * 60 * 60 * 1000
+}
 }));
 
 // Middleware d'authentification
